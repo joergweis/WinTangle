@@ -1,0 +1,251 @@
+<Window x:Class="WinTangle.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinTangle"
+        mc:Ignorable="d"
+        Title="WinTangle Settings" Height="450" Width="550"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F3F3"
+        WindowChrome.WindowChrome="{DynamicResource ModernWindowChrome}">
+    
+    <Window.Resources>
+        <WindowChrome x:Key="ModernWindowChrome" 
+                     CaptionHeight="35"
+                     ResizeBorderThickness="5"
+                     UseAeroCaptionButtons="False"
+                     NonClientFrameEdges="None"
+                     GlassFrameThickness="0"/>
+        
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#106EBE"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#005A9E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#E1E1E1"/>
+            <Setter Property="Foreground" Value="#323130"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#D1D1D1"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#C1C1C1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#E1E1E1" BorderThickness="1" CornerRadius="8" Background="White">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="WinTangle Settings" 
+                          FontSize="24" 
+                          FontWeight="Light" 
+                          Foreground="#323130" 
+                          FontFamily="Segoe UI"/>
+                <TextBlock Text="Window management for Windows 11" 
+                          FontSize="14" 
+                          Foreground="#605E5C" 
+                          FontFamily="Segoe UI"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+            
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Keyboard Shortcuts Section -->
+                    <Border Background="#F9F9F9" CornerRadius="4" Padding="15" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="⌨️ Keyboard Shortcuts" 
+                                      FontSize="16" 
+                                      FontWeight="SemiBold" 
+                                      Foreground="#323130" 
+                                      FontFamily="Segoe UI"
+                                      Margin="0,0,0,10"/>
+                            
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Ctrl+Alt+←" 
+                                          FontFamily="Consolas" 
+                                          Foreground="#0078D4" 
+                                          Margin="0,0,15,5"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="Move window to left half" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                                
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Ctrl+Alt+→" 
+                                          FontFamily="Consolas" 
+                                          Foreground="#0078D4" 
+                                          Margin="0,0,15,5"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="Move window to right half" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                                
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Ctrl+Alt+↑" 
+                                          FontFamily="Consolas" 
+                                          Foreground="#0078D4" 
+                                          Margin="0,0,15,5"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="Maximize window" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                                
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Ctrl+Alt+↓" 
+                                          FontFamily="Consolas" 
+                                          Foreground="#0078D4" 
+                                          Margin="0,0,15,5"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="Center window" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                                
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Ctrl+Alt+Enter" 
+                                          FontFamily="Consolas" 
+                                          Foreground="#0078D4" 
+                                          Margin="0,0,15,5"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="Maximize window" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Features Section -->
+                    <Border Background="#F9F9F9" CornerRadius="4" Padding="15" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="🎯 Features" 
+                                      FontSize="16" 
+                                      FontWeight="SemiBold" 
+                                      Foreground="#323130" 
+                                      FontFamily="Segoe UI"
+                                      Margin="0,0,0,10"/>
+                            
+                            <StackPanel>
+                                <TextBlock Text="• Global keyboard shortcuts work with focused windows" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                                <TextBlock Text="• Multi-monitor support with proper screen detection" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                                <TextBlock Text="• Modern Windows 11 interface with Fluent Design" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                                <TextBlock Text="• System tray integration with context menu" 
+                                          Foreground="#323130" 
+                                          Margin="0,0,0,5"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Window Actions Section -->
+                    <Border Background="#F9F9F9" CornerRadius="4" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="📐 Available Actions" 
+                                      FontSize="16" 
+                                      FontWeight="SemiBold" 
+                                      Foreground="#323130" 
+                                      FontFamily="Segoe UI"
+                                      Margin="0,0,0,10"/>
+                            
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="• Left/Right halves" Margin="0,0,0,3"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="• Top/Bottom halves" Margin="0,0,0,3"/>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="• Corner quarters" Margin="0,0,0,3"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="• Maximize/Center" Margin="0,0,0,3"/>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="• Restore" Margin="0,0,0,3"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+            
+            <!-- Buttons -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="About" 
+                        Width="100" 
+                        Height="32" 
+                        Click="AboutButton_Click" 
+                        Style="{StaticResource SecondaryButton}" 
+                        Margin="0,0,10,0"/>
+                <Button Content="Close" 
+                        Width="100" 
+                        Height="32" 
+                        Click="CloseButton_Click" 
+                        Style="{StaticResource ModernButton}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
